@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+@import "@fontsource/bagel-fat-one/index.css";
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-display: "Bagel Fat One", "Pretendard Variable", sans-serif;
+  --color-nori: #12241d;
+  --color-nori-soft: #24382f;
+  --color-rice: #fbfbf8;
+  --color-grain: #f0f1eb;
+  --color-line: #d9ddd3;
+  --color-mute: #55615a;
+  --color-danmuji: #ffd02b;
+  --color-danmuji-soft: #fff3c4;
+  --color-carrot: #b8440a;
+  --color-carrot-soft: #fde8db;
+  --color-spinach: #17693a;
+  --color-spinach-soft: #def2e2;
+  --color-sea: #1d5796;
+  --color-sea-soft: #e0ecf8;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-rice);
+    color: var(--color-nori);
+    font-family: var(--font-sans);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  select,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sea);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-base font-bold transition-colors;
+  }
+  .btn-dark {
+    @apply bg-nori text-rice hover:bg-nori-soft disabled:bg-line disabled:text-mute;
+  }
+  .btn-yellow {
+    @apply bg-danmuji text-nori hover:bg-[#f5c312];
+  }
+  .btn-line {
+    @apply border-nori/80 border-[1.5px] bg-white text-nori hover:bg-grain;
+  }
+  .btn-sm {
+    @apply min-h-11 rounded-lg px-3.5 text-sm;
+  }
+  .card {
+    @apply border-line rounded-2xl border bg-white p-5;
+  }
+  .link {
+    @apply decoration-nori/30 hover:decoration-nori underline underline-offset-4;
+  }
+  .hatch {
+    background-color: #fff;
+    background-image: repeating-linear-gradient(135deg, #9aa59e 0 2px, transparent 2px 7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

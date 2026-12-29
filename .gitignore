@@ -1,0 +1,12 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+docs/official/*
+!docs/official/README.md
+.vercel
+.DS_Store
+# 이름, 학번이 들어가는 제출 서류
+submission/

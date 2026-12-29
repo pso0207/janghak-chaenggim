@@ -1,0 +1,178 @@
+[
+ {
+  "id": "notice-completion",
+  "title": "[장학] 2026학년도 부트캠프 트랙 이수 신청 및 서류 안내",
+  "url": "https://swedu.pusan.ac.kr/bbs/swedu/2265/1490578/artclView.do",
+  "publishedOn": "2026-12-03",
+  "publisher": "부산대 AI융합교육원",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "notice-milestone",
+  "title": "2026학년도 부트캠프 마일스톤 장학생 선발 안내",
+  "url": "https://swedu.pusan.ac.kr/bbs/swedu/2265/1473760/artclView.do",
+  "publishedOn": "2026-11-17",
+  "publisher": "부산대 AI융합교육원",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "apply-basic",
+  "title": "이수신청 화면: 초급형 교과형",
+  "url": "https://swcss.pusan.ac.kr/bootcamp/completion",
+  "publishedOn": "2026-11-02",
+  "publisher": "부산대 AI역량지원시스템",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "apply-intermediate",
+  "title": "이수신청 화면: 중급형 교과형",
+  "url": "https://swcss.pusan.ac.kr/bootcamp/completion",
+  "publishedOn": "2026-07-24",
+  "publisher": "부산대 AI역량지원시스템",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "apply-advanced",
+  "title": "이수신청 화면: 고급형 교과형",
+  "url": "https://swcss.pusan.ac.kr/bootcamp/completion",
+  "publishedOn": "2026-07-24",
+  "publisher": "부산대 AI역량지원시스템",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "guide-basic",
+  "title": "초급형 이수모델 안내 이미지",
+  "url": "https://swcss.pusan.ac.kr/bootcamp/completion",
+  "publishedOn": null,
+  "publisher": "부산대 AI역량지원시스템",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "guide-intermediate",
+  "title": "중급형 이수모델·이수체계도 안내 이미지",
+  "url": "https://swcss.pusan.ac.kr/bootcamp/completion",
+  "publishedOn": null,
+  "publisher": "부산대 AI역량지원시스템",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "guide-advanced",
+  "title": "고급형 이수모델·이수체계도 안내 이미지",
+  "url": "https://swcss.pusan.ac.kr/bootcamp/completion",
+  "publishedOn": null,
+  "publisher": "부산대 AI역량지원시스템",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "catalog",
+  "title": "공식 트랙 이수 가이드",
+  "url": "https://swcss.pusan.ac.kr/my-page/completion-planner",
+  "publishedOn": null,
+  "publisher": "부산대 AI역량지원시스템",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "page-milestone",
+  "title": "마일스톤이란? (점수체계표)",
+  "url": "https://swcss.pusan.ac.kr/milestone",
+  "publishedOn": null,
+  "publisher": "부산대 AI역량지원시스템",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "page-faq",
+  "title": "부트캠프 FAQ",
+  "url": "https://swcss.pusan.ac.kr/bootcamp/faq",
+  "publishedOn": "2026-05-19",
+  "publisher": "부산대 AI역량지원시스템",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "page-feedback",
+  "title": "피드백 게시판",
+  "url": "https://swcss.pusan.ac.kr/feedback",
+  "publishedOn": null,
+  "publisher": "부산대 AI역량지원시스템",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "page-bootcamp",
+  "title": "AI분야 부트캠프 소개",
+  "url": "https://swedu.pusan.ac.kr/swedu/16145/subview.do",
+  "publishedOn": null,
+  "publisher": "부산대 AI융합교육원",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "post-sprint",
+  "title": "[여름계절학기] AI 스프린트 PBL 모집",
+  "url": "https://swcss.pusan.ac.kr/bootcamp/7",
+  "publishedOn": "2026-05-06",
+  "publisher": "부산대 AI역량지원시스템",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "post-dl-pbl",
+  "title": "[여름계절학기] NVIDIA 딥러닝 PBL 모집",
+  "url": "https://swcss.pusan.ac.kr/bootcamp/8",
+  "publishedOn": "2026-05-06",
+  "publisher": "부산대 AI역량지원시스템",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "post-cloud-pbl",
+  "title": "[여름계절학기] 클라우드 AI PBL 모집",
+  "url": "https://swcss.pusan.ac.kr/bootcamp/9",
+  "publishedOn": "2026-05-06",
+  "publisher": "부산대 AI역량지원시스템",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "post-gen-pbl",
+  "title": "[겨울계절학기] 생성형 AI PBL 모집",
+  "url": "https://swcss.pusan.ac.kr/bootcamp/13",
+  "publishedOn": "2026-10-07",
+  "publisher": "부산대 AI역량지원시스템",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "post-ondevice-pbl",
+  "title": "[겨울계절학기] 온디바이스 AI PBL 모집",
+  "url": "https://swcss.pusan.ac.kr/bootcamp/14",
+  "publishedOn": "2026-11-04",
+  "publisher": "부산대 AI역량지원시스템",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "notice-auditor",
+  "title": "겨울계절학기 온디바이스 AI PBL 청강생 모집",
+  "url": "https://swedu.pusan.ac.kr/bbs/swedu/2265/1494857/artclView.do",
+  "publishedOn": "2026-12-22",
+  "publisher": "부산대 AI융합교육원",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "notice-contest",
+  "title": "부트캠프 참여학생 AI 아이디어 공모전 안내",
+  "url": "https://swedu.pusan.ac.kr/bbs/swedu/2265/1494505/artclView.do",
+  "publishedOn": "2026-12-21",
+  "publisher": "부산대 AI융합교육원",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "calendar",
+  "title": "부산대학교 학사일정",
+  "url": "https://www.pusan.ac.kr/kor/CMS/Haksailjung/view.do?mCode=MN076",
+  "publishedOn": null,
+  "publisher": "부산대학교",
+  "checkedOn": "2026-12-29"
+ },
+ {
+  "id": "certificate",
+  "title": "인터넷증명발급시스템",
+  "url": "https://pnu.certpia.com/",
+  "publishedOn": null,
+  "publisher": "부산대학교",
+  "checkedOn": "2026-12-29"
+ }
+]
