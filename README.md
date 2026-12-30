@@ -4,6 +4,8 @@
 
 학생이 만든 비공식 도구다. 최종 결과는 사업단 공식 기록을 따른다.
 
+바로 써 보기: https://janghak-chaenggim.vercel.app (로그인 없음)
+
 ## 실행
 
 Node.js 20.9 이상이 필요하다.

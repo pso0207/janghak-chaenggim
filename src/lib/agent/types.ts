@@ -12,6 +12,8 @@ export type Answer = {
   citations: Citation[];
   inquiry?: Inquiry;
   link?: string;
+  /** 간단 검색이 답을 가져온 FAQ 질문 */
+  matched?: string;
   /**
    * agent: Claude가 쓴 답, verbatim: 검사를 통과하지 못해 원문을 그대로 보여 준 답,
    * search: 간단 검색, faq: 자주 묻는 질문 버튼을 눌러 원문을 그대로 보여 준 답

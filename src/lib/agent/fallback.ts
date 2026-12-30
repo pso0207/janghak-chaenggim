@@ -70,7 +70,8 @@ export function answerBySearch(query: string): Answer {
       toolCalls: [],
     };
   }
-  return fromFaq(top.faq, "search");
+  // "네"나 "안 돼요"로 시작하는 답이 있어서 어떤 질문의 답인지 함께 보여 준다.
+  return { ...fromFaq(top.faq, "search"), matched: top.faq.question };
 }
 
 function fromFaq(item: Faq, mode: "search" | "faq"): Answer {

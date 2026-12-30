@@ -127,6 +127,11 @@ describe("간단 검색", () => {
     const missed = faqQuestions.filter((q) => !q.expect.ids!.includes(searchFaq(q.text, 1)[0].faq.id));
     expect(missed.map((q) => q.text).length / faqQuestions.length, missed.map((q) => q.text).join("\n")).toBeLessThanOrEqual(0.2);
   });
+  it("어떤 질문의 답을 가져왔는지 알려 준다", () => {
+    const a = answerBySearch("3학년 1학기인데 마일스톤 돼요?");
+    expect(a.matched).toBe("부트캠프 마일스톤은 4학년만 되나요?");
+    expect(a.text).toMatch(/^4학년 재학생만/);
+  });
   it("관계없는 질문에는 답을 지어내지 않는다", () => {
     expect(answerBySearch("오늘 점심 메뉴 추천해줘").status).toBe("unknown");
   });

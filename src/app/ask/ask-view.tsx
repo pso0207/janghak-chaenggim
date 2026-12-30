@@ -29,7 +29,12 @@ function AnswerCard({ answer }: { answer: Answer }) {
   const note = STATUS_NOTE[answer.status];
   return (
     <div className="border-line max-w-[40rem] rounded-2xl rounded-tl-sm border bg-white p-4">
-      {answer.mode === "search" && <p className="text-mute mb-2 text-sm">지금은 간단 검색으로 답하고 있어요.</p>}
+      {answer.mode === "search" && (
+        <p className="text-mute mb-2 text-sm">
+          지금은 간단 검색으로 답하고 있어요.
+          {answer.matched && <span className="mt-1 block">가장 비슷한 질문: {answer.matched}</span>}
+        </p>
+      )}
       {answer.mode === "verbatim" && <p className="text-mute mb-2 text-sm">숫자를 확실히 하려고 공식 답변을 그대로 보여 드려요.</p>}
       {note && <span className={`mb-2 inline-block rounded-md px-2 py-1 text-sm font-bold ${note.style}`}>{note.label}</span>}
       <p className="leading-relaxed whitespace-pre-line">{answer.text}</p>
