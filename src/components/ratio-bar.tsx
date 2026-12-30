@@ -36,6 +36,7 @@ export function RatioBar({ used, ratio }: { used: TakenCourse[]; ratio: { recent
         <span className="bg-carrot absolute top-5 -bottom-1 left-1/2 w-[3px] -translate-x-1/2 rounded" aria-hidden />
       </div>
       <figcaption className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+        <span className="text-mute w-full">노란 칸이 가운데 선까지 오면 통과예요.</span>
         <span className="flex items-center gap-1.5">
           <i className="border-nori bg-danmuji size-3.5 rounded-sm border-[1.5px]" aria-hidden /> 2026년 이후 {ratio.recent}과목
         </span>

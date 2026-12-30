@@ -35,6 +35,19 @@ export default function Home() {
         />
       </section>
 
+      <Link
+        href="/guide"
+        className="border-line hover:border-nori mt-6 flex items-center justify-between gap-3 rounded-2xl border bg-white px-5 py-4 transition-colors"
+      >
+        <span>
+          <span className="block font-bold">부트캠프 장학금이 처음이라면</span>
+          <span className="text-mute text-sm">쓰는 방법과 장학금 종류, 어려운 말을 쉽게 풀어 뒀어요.</span>
+        </span>
+        <svg viewBox="0 0 12 12" className="size-3.5 shrink-0" aria-hidden>
+          <path d="M4 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      </Link>
+
       <div className="mt-11 grid gap-11 md:grid-cols-2 md:gap-12">
         <section aria-labelledby="deadline-title">
           <h2 id="deadline-title" className="mb-3 text-xl font-extrabold">

@@ -50,8 +50,13 @@ export function StaffView() {
   return (
     <>
       <PageTitle title="공지 반영">
-        새 공지를 붙여 넣으면 지금 규칙과 달라 보이는 값을 찾아 줘요. 자동으로 반영하지 않고 승인한 줄만 변경 파일로 내려받아요.
+        담당자가 쓰는 화면이에요. 새 공지를 붙여 넣으면 지금 규칙과 달라 보이는 값을 찾아 줘요. 여기서 승인해도 앱에 바로 반영되지는 않아요.
       </PageTitle>
+      <ol className="border-line mb-8 list-decimal space-y-1.5 rounded-2xl border bg-white py-4 pr-5 pl-10 leading-relaxed">
+        <li>새 공지 본문을 복사해 붙여 넣어요. 처음이라면 가상 공지로 연습해 보세요.</li>
+        <li>기존 값과 새 값, 근거 문장을 읽고 맞는 줄만 체크해요.</li>
+        <li>변경 파일을 내려받아 앱 관리자에게 보내요. 관리자가 규칙을 고치고 검사한 뒤 배포해요.</li>
+      </ol>
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <section aria-labelledby="notice-title">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -103,7 +108,7 @@ export function StaffView() {
                 <p className="bg-grain mt-3 rounded-xl p-5">지금 규칙과 다른 값을 찾지 못했어요.</p>
               ) : (
                 <>
-                  <ul className="border-line divide-line mt-3 divide-y rounded-2xl border bg-white">
+                  <ul className="border-line divide-line mt-3 divide-y overflow-hidden rounded-2xl border bg-white">
                     {result.changes.map((c) => {
                       const on = approved.includes(c.path);
                       return (

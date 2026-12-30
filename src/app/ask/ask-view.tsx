@@ -159,7 +159,7 @@ export function AskView() {
         )}
       </ol>
 
-      <form onSubmit={send} className={`-mx-4 mt-8 px-4 py-3 ${turns.length ? "bg-rice/95 sticky bottom-[4.4rem] z-20 backdrop-blur sm:bottom-0" : ""}`}>
+      <form onSubmit={send} className={"bg-rice/95 sticky bottom-[4.4rem] z-20 -mx-4 mt-8 px-4 py-3 backdrop-blur sm:bottom-0"}>
         {profile && (
           <label className="mb-2 flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm">
             <input type="checkbox" checked={share} onChange={(e) => setShare(e.target.checked)} className="accent-nori size-5" />
@@ -173,7 +173,7 @@ export function AskView() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               maxLength={1000}
-              placeholder="예: 스프린트 안 들었는데 중급 돼요?"
+              placeholder="예: 신청 언제까지예요?"
               className="border-nori placeholder:text-mute min-h-13 w-full rounded-xl border-[1.5px] bg-white px-4 text-base"
             />
           </label>

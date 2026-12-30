@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { TermHelp } from "@/components/term-help";
 import { PageTitle } from "@/components/ui";
 import { courseGroups, termOptions } from "@/lib/catalog";
 import { draftStore, exampleStore, toProfile, useHydrated, type Draft } from "@/lib/client/store";
@@ -63,7 +64,7 @@ export function CheckForm() {
   return (
     <div className="mx-auto max-w-2xl">
       <PageTitle title="내 장학금 확인">
-        입력한 내용은 이 브라우저에만 저장돼요. 이름과 학번은 필요 없어요.
+        세 가지만 고르면 받을 수 있는 장학금이 나와요. 이름과 학번은 필요 없고 입력한 내용은 이 브라우저에만 저장돼요.
       </PageTitle>
 
       <Step n={1} title="학과">
@@ -97,12 +98,13 @@ export function CheckForm() {
       <Step
         n={3}
         title="들은 과목"
-        hint="지금 듣고 있는 과목도 골라 주세요. 딥러닝, 딥러닝 PBL, 딥러닝프로그래밍은 서로 다른 과목이에요."
+        hint="지금 듣고 있는 과목도 골라 주세요. 언제 들었는지 기억나지 않으면 성적증명서에서 연도와 학기를 확인하세요. 딥러닝, 딥러닝 PBL, 딥러닝프로그래밍은 서로 다른 과목이에요."
       >
         {!draft.department ? (
           <p className="bg-grain rounded-xl p-5">학과를 고르면 신청할 수 있는 트랙의 과목이 나와요.</p>
         ) : (
           <>
+            <TermHelp ids={["track", "stage", "regular", "immersion", "sprint"]} summary="초급, 교과형, 몰입형이 뭐예요?" className="mb-4" />
             <label className="block">
               <span className="sr-only">과목 이름으로 찾기</span>
               <input

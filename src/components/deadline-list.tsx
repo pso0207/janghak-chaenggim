@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useToday } from "@/lib/client/store";
+import { setDemoDate, useToday } from "@/lib/client/store";
+import { rules } from "@/lib/data";
 import { daysUntil, upcoming } from "@/lib/engine/deadlines";
 import { formatDate, formatDday } from "@/lib/format";
 
@@ -10,7 +11,7 @@ export function DeadlineList({ limit, linkWhenClosed = true }: { limit?: number;
   const items = upcoming(today).slice(0, limit);
   if (!items.length)
     return (
-      <p className="card">
+      <div className="card">
         이번 신청은 모두 끝났어요.{" "}
         {linkWhenClosed ? (
           <>
@@ -23,7 +24,10 @@ export function DeadlineList({ limit, linkWhenClosed = true }: { limit?: number;
         ) : (
           "다음 신청 날짜는 새 공지가 나와야 알 수 있어요."
         )}
-      </p>
+        <button type="button" className="btn btn-line btn-sm mt-3 flex" onClick={() => setDemoDate(rules.asOf)}>
+          신청 기간 때 화면 둘러보기
+        </button>
+      </div>
     );
   return (
     <ul className="divide-line border-line divide-y border-y">

@@ -1,5 +1,6 @@
 "use client";
 import { useState, useSyncExternalStore } from "react";
+import { TermHelp } from "@/components/term-help";
 import { PageTitle, SourceLinks } from "@/components/ui";
 import { countsStore, recordsStore, useToday } from "@/lib/client/store";
 import { rules } from "@/lib/data";
@@ -28,9 +29,9 @@ const selectProgram = (id: ProgramId) => {
 };
 
 type Mode = "calc" | "records";
-const MODES: { id: Mode; label: string }[] = [
-  { id: "calc", label: "점수 계산" },
-  { id: "records", label: "활동 기록장" },
+const MODES: { id: Mode; label: string; hint: string }[] = [
+  { id: "calc", label: "점수 계산", hint: "한 활동의 개수를 + 단추로 넣으면 점수가 바로 나와요." },
+  { id: "records", label: "활동 기록장", hint: "활동을 하나씩 적어 두고 예정, 등록, 승인까지 챙겨요. 이 브라우저에만 저장돼요." },
 ];
 
 export function MilestoneView() {
@@ -71,7 +72,7 @@ export function MilestoneView() {
   return (
     <>
       <PageTitle title="마일스톤">
-        활동을 넣으면 한도를 적용한 점수와 더 하면 좋은 활동이 나와요. 부트캠프와 SW중심대학은 따로 운영해서 점수를 합치거나 한 활동을 양쪽에 쌓을 수 없어요.
+        공모전, 자격증, 인턴십 같은 활동이 몇 점인지 계산해요. 부트캠프와 SW중심대학은 따로 운영해서 점수를 합치거나 한 활동을 양쪽에 쌓을 수 없어요.
       </PageTitle>
       <div role="group" aria-label="마일스톤 종류" className="border-line flex border-b">
         {(["bootcamp", "sw"] as ProgramId[]).map((id) => (
@@ -109,6 +110,12 @@ export function MilestoneView() {
           공식 등록 페이지 열기
         </a>
       </div>
+      <p className="mt-3 text-[0.95rem] leading-relaxed">{MODES.find((m) => m.id === mode)!.hint}</p>
+      <TermHelp
+        ids={["milestone", "cap", "evidence", "pcc", ...(programId === "sw" ? ["topcit"] : [])]}
+        summary={programId === "sw" ? "한도, PCC, TOPCIT이 뭐예요?" : "한도, 증빙, PCC가 뭐예요?"}
+        className="mt-3"
+      />
 
       <div className="mt-5 grid items-start gap-8 lg:grid-cols-[1fr_20rem]">
         <section

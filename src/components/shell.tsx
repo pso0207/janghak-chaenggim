@@ -6,6 +6,7 @@ import { useEffect, type ReactNode } from "react";
 import { rules } from "@/lib/data";
 import { rememberUrlDate, setDemoDate, useToday } from "@/lib/client/store";
 import { formatDate } from "@/lib/format";
+import { Disclosure } from "@/components/ui";
 
 const NAV = [
   { href: "/check", label: "내 장학금", match: ["/check", "/result"], icon: "M4 6h16v12H4zM4 7l8 6 8-6" },
@@ -92,9 +93,14 @@ export function Shell({ children }: { children: ReactNode }) {
             <Image src="/mascot-face.webp" alt="" width={34} height={34} priority />
             장학챙김
           </Link>
-          <nav aria-label="주요 메뉴" className="hidden gap-1 sm:flex">
-            <NavLinks />
-          </nav>
+          <div className="flex items-center gap-1">
+            <nav aria-label="주요 메뉴" className="hidden gap-1 sm:flex">
+              <NavLinks />
+            </nav>
+            <Link href="/guide" className="text-mute hover:text-nori inline-flex min-h-11 items-center rounded-lg px-3 text-[0.95rem] font-bold">
+              도움말
+            </Link>
+          </div>
         </div>
       </div>
       <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pt-7 pb-14 sm:pt-10">
@@ -104,12 +110,15 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="mx-auto max-w-5xl space-y-4 px-4 pt-8">
           <p className="text-base font-bold text-nori">학생이 만든 비공식 도구예요. 최종 결과는 사업단 공식 기록을 따라요.</p>
           <p>
-            규칙 기준일 {rules.asOf} · 입력한 과목과 학년은 이 브라우저에만 저장돼요. ·{" "}
-            <Link href="/staff" className="link">
+            규칙 기준일 {rules.asOf} · 입력한 과목과 학년은 이 브라우저에만 저장돼요.
+          </p>
+          <Disclosure summary="심사위원·담당자용 메뉴" className="border-line rounded-xl border px-4">
+            <p className="mb-3 leading-relaxed">학생은 쓰지 않아도 돼요. 날짜를 바꾸면 신청 기간이 지난 뒤에도 기간 중 화면을 볼 수 있어요.</p>
+            <DemoDate />
+            <Link href="/staff" className="link inline-flex min-h-11 items-center font-bold">
               담당자 화면
             </Link>
-          </p>
-          <DemoDate />
+          </Disclosure>
         </div>
       </footer>
       <nav aria-label="주요 메뉴" className="border-line fixed inset-x-0 bottom-0 z-30 flex border-t bg-white pb-[env(safe-area-inset-bottom)] sm:hidden">

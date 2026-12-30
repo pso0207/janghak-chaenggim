@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { RatioBar } from "@/components/ratio-bar";
+import { TermHelp } from "@/components/term-help";
 import { Disclosure, InquiryDraft, SourceLinks, StatusBadge } from "@/components/ui";
 import { explain, modelName, trackName, won } from "@/lib/agent/describe";
 import { buildInquiry } from "@/lib/agent/tools";
@@ -221,7 +222,7 @@ function Headline({ j, today }: { j: Judgement; today: string }) {
           ? (j.milestoneBootcamp.status === "ready" && [j.intermediate, j.advanced].some((r) => r.status === "ready")
               ? "이수 장학금 한 단계와 마일스톤을 더한 값이에요. "
               : "") + "실제 금액은 성적과 선발 결과에 따라 달라져요."
-          : "무엇이 모자란지 아래 카드에서 확인하세요."}
+          : "무엇이 모자란지, 어떻게 채우는지 아래 카드에 나와요."}
       </p>
       {j.maxNow > 0 && <p className="mt-3 font-bold">신청 마감은 {formatDate(scholarshipById.get("completion-advanced")!.applyUntil!)}이에요.</p>}
     </>
@@ -290,15 +291,23 @@ export function ResultView() {
       <StrategyCard j={j} profile={profile} open={open} />
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <Link href="/checklist" className="btn btn-yellow flex-1">
-          서류 챙기기
-        </Link>
-        <Link href="/ask?from=result" className="btn btn-line flex-1">
+        {j.maxNow > 0 && (
+          <Link href="/checklist" className="btn btn-yellow flex-1">
+            서류 챙기기
+          </Link>
+        )}
+        <Link href="/ask?from=result" className={`btn flex-1 ${j.maxNow > 0 ? "btn-line" : "btn-yellow"}`}>
           이 결과로 질문하기
         </Link>
+        {j.maxNow === 0 && (
+          <Link href="/check" className="btn btn-line flex-1">
+            과목 바꿔 보기
+          </Link>
+        )}
       </div>
 
       <h2 className="mt-11 mb-4 text-xl font-extrabold">장학금별 결과</h2>
+      <TermHelp ids={["stage", "track", "model", "ratio", "immersion", "milestone"]} summary="이수모델, 50% 규칙이 뭐예요?" className="mb-4" />
       <div className="grid items-start gap-4 lg:grid-cols-2">
         {cards}
         <Card title="부트캠프 마일스톤 장학금" amount="S 50만 원 · A 30만 원 · B 20만 원" status={j.milestoneBootcamp.status} open={milestoneOpen(today)}>

@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { DeadlineList } from "@/components/deadline-list";
 import { PageTitle, SourceLinks } from "@/components/ui";
@@ -142,6 +143,16 @@ export function ChecklistView() {
               </button>
             ))}
           </div>
+
+          {!profile && (
+            <p className="text-mute mt-4 text-sm leading-relaxed">
+              어떤 장학금인지 모르겠다면{" "}
+              <Link href="/check" className="link font-bold">
+                내 장학금
+              </Link>
+              에서 먼저 확인하세요.
+            </p>
+          )}
 
           <div className="mt-5 flex items-center gap-4">
             <Image src="/mascot-checklist.webp" alt="" width={574} height={640} className="w-20" />
