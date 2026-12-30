@@ -15,6 +15,7 @@ import type { CompletionResult, Profile, Status } from "@/lib/engine/completion"
 import { completionPhase, milestoneOpen } from "@/lib/engine/deadlines";
 import { judge, type Judgement } from "@/lib/engine/strategy";
 import { formatDate, formatTerm } from "@/lib/format";
+import { TrackProgress } from "./track-progress";
 
 const describeProfile = (p: Profile) => {
   const courses = p.courses.map((c) => `${courseName(c.courseId)}(${formatTerm(c.term)})`).join(", ");
@@ -306,7 +307,11 @@ export function ResultView() {
         )}
       </div>
 
-      <h2 className="mt-11 mb-4 text-xl font-extrabold">장학금별 결과</h2>
+      <a href="#tracks" className="link mt-4 inline-flex min-h-11 items-center font-bold">
+        트랙별로 초급·중급·고급을 얼마나 채웠는지 보기
+      </a>
+
+      <h2 className="mt-8 mb-4 text-xl font-extrabold">장학금별 결과</h2>
       <TermHelp ids={["stage", "track", "model", "ratio", "immersion", "milestone"]} summary="이수모델, 50% 규칙이 뭐예요?" className="mb-4" />
       <div className="grid items-start gap-4 lg:grid-cols-2">
         {cards}
@@ -361,6 +366,7 @@ export function ResultView() {
           <Questions ids={["overlap-other"]} profile={profile} />
         </div>
       </section>
+      <TrackProgress profile={profile} />
       <p className="text-mute mt-8 text-sm">규칙 기준일 {rules.asOf}. 공지가 바뀌면 결과도 달라질 수 있어요.</p>
     </>
   );

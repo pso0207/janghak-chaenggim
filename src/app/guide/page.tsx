@@ -10,8 +10,8 @@ import { terms } from "@/lib/glossary";
 export const metadata: Metadata = { title: "처음 오셨나요?" };
 
 const STEPS = [
-  { title: "학과, 학년, 들은 과목을 골라요", text: "지금 듣는 과목도 함께 골라요. 수강한 연도와 학기는 성적증명서에서 볼 수 있어요.", href: "/check", label: "과목 고르기" },
-  { title: "결과와 이유를 봐요", text: "장학금마다 신청할 수 있는지, 안 되면 무엇이 모자란지 나와요. 이유 아래에 공식 공지 링크가 있어요.", href: "/result", label: "내 결과 보기" },
+  { title: "학과, 학년, 들은 과목을 골라요", text: "성적증명서 PDF를 넣으면 과목과 수강 시기를 찾아 채워 줘요. 지금 듣는 과목처럼 성적표에 없는 것은 직접 골라요.", href: "/check", label: "과목 고르기" },
+  { title: "결과와 이유를 봐요", text: "장학금마다 신청할 수 있는지, 안 되면 무엇이 모자란지 나와요. 트랙별로 초급·중급·고급을 얼마나 채웠는지도 볼 수 있어요. 이유 아래에 공식 공지 링크가 있어요.", href: "/result", label: "내 결과 보기" },
   { title: "서류와 마감을 챙겨요", text: "낼 서류를 하나씩 체크하고 마감 날짜를 휴대폰 캘린더에 저장해요. 신청은 공식 사이트에서 직접 해야 해요.", href: "/checklist", label: "서류 보기" },
 ];
 const max = (id: string) => won(scholarshipById.get(id)!.maxAmount!);

@@ -188,12 +188,45 @@ function compare(a: Candidate, b: Candidate) {
 export function evaluateTracks(profile: Profile, stage: StageId): Candidate[] {
   const department = rules.departments.find((d) => d.id === profile.department)!;
   return department.tracks.flatMap((id) => {
-    const track = trackById.get(id)!;
-    const candidates = rules.models
-      .filter((m) => m.stage === stage && isFeasible(track, m))
-      .map((m) => evaluateModel(track, m, profile.courses));
-    return candidates.length ? [candidates.sort(compare)[0]] : [];
+    return evaluateStage(trackById.get(id)!, stage, profile.courses).slice(0, 1);
   });
+}
+
+/** 한 트랙에서 한 단계를 채우는 이수모델을 좋은 순서로 준다. */
+const evaluateStage = (track: Track, stage: StageId, courses: TakenCourse[]) =>
+  rules.models
+    .filter((m) => m.stage === stage && isFeasible(track, m))
+    .map((m) => evaluateModel(track, m, courses))
+    .sort(compare);
+
+export type ModelProgress = Pick<Candidate, "model" | "status" | "reason" | "missing" | "missingCount" | "questions" | "ratio"> & {
+  done: number;
+  total: number;
+};
+/** 첫 번째 모델이 가장 가까운 길이다. 트랙에 그 단계가 없으면 models가 비어 있다. */
+export type StageProgress = { stage: StageId; models: ModelProgress[] };
+export type TrackProgress = { track: string; taken: number; stages: StageProgress[] };
+
+/** 학과가 신청할 수 있는 트랙마다 세 단계를 얼마나 채웠는지 구한다. 학년은 따지지 않는다. */
+export function trackProgress(profile: Profile): TrackProgress[] {
+  const department = rules.departments.find((d) => d.id === profile.department)!;
+  return department.tracks
+    .map((id) => {
+      const track = trackById.get(id)!;
+      return {
+        track: id,
+        taken: profile.courses.filter((c) => track.courses.some((t) => t.courseId === c.courseId)).length,
+        stages: (["basic", "intermediate", "advanced"] as const).map((stage) => ({
+          stage,
+          models: evaluateStage(track, stage, profile.courses).map(({ used, model, status, reason, missing, missingCount, questions, ratio }) => ({
+            model, status, reason, missing, missingCount, questions, ratio,
+            done: used.length,
+            total: rules.models.find((m) => m.id === model)!.slots.reduce((n, s) => n + s.count, 0),
+          })),
+        })),
+      };
+    })
+    .sort((a, b) => b.taken - a.taken);
 }
 
 export function judgeCompletion(profile: Profile, stage: StageId): CompletionResult {

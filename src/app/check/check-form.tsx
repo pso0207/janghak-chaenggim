@@ -8,6 +8,7 @@ import { draftStore, exampleStore, toProfile, useHydrated, type Draft } from "@/
 import { rules } from "@/lib/data";
 import type { Grade } from "@/lib/engine/completion";
 import { formatTerm } from "@/lib/format";
+import { TranscriptImport } from "./transcript-import";
 
 function Step({ n, title, hint, children }: { n: number; title: string; hint?: string; children: ReactNode }) {
   return (
@@ -66,6 +67,8 @@ export function CheckForm() {
       <PageTitle title="내 장학금 확인">
         세 가지만 고르면 받을 수 있는 장학금이 나와요. 이름과 학번은 필요 없고 입력한 내용은 이 브라우저에만 저장돼요.
       </PageTitle>
+
+      <TranscriptImport />
 
       <Step n={1} title="학과">
         <div role="radiogroup" aria-labelledby="step-1" className="grid gap-2.5 sm:grid-cols-2">
@@ -146,6 +149,10 @@ export function CheckForm() {
                                   className={`min-h-11 flex-1 rounded-lg border-[1.5px] bg-white px-3 text-base font-normal ${picked.term ? "border-line" : "border-carrot"}`}
                                 >
                                   <option value="">골라 주세요</option>
+                                  {/* 성적표에서 읽은 시기가 목록에 없을 만큼 오래됐어도 그대로 보여 준다. */}
+                                  {picked.term && !termOptions(r.seasonal).some((y) => y.terms.includes(picked.term)) && (
+                                    <option value={picked.term}>{formatTerm(picked.term)}</option>
+                                  )}
                                   {termOptions(r.seasonal).map((y) => (
                                     <optgroup key={y.year} label={`${y.year}년`}>
                                       {y.terms.map((t) => (
